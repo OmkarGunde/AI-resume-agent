@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+.scheduler.lock
+data/*.db
+
+temp_uploads/*
+!temp_uploads/.gitkeep
+
+# Keep real resumes out of source control by default.
+resumes/*.pdf
+auto_resumes/*.pdf
+!auto_resumes/.gitkeep
+.git_blocked_local/

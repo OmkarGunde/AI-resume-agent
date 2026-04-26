@@ -1,0 +1,236 @@
+AI RESUME RANKER AGENT - DETAILED CAPABILITY + DIFF ANALYSIS REPORT
+Generated: 2026-04-26
+
+=====================================================================
+1) EXECUTIVE SUMMARY
+=====================================================================
+This project is now an autonomous recruiter-agent platform with:
+- Multi-source resume discovery
+- Deterministic candidate ranking
+- Optional LLM reasoning enrichment
+- Async/scheduled/automated execution
+- Decision traceability
+- Business impact measurement
+
+Compared to a basic ranker, this system now behaves like an operational
+agent that can observe, decide, act, and report outcomes.
+
+
+=====================================================================
+2) WHAT THE SYSTEM CAN DO (CURRENT)
+=====================================================================
+2.1 Candidate Discovery
+- Manual PDF upload (instant and job modes)
+- Built-in auto folder ingestion (`auto_resumes/`)
+- Connector-driven ingestion:
+  - local_folder
+  - url_list
+  - auto_resumes connector
+
+2.2 Resume Understanding
+- PDF parsing via PyMuPDF
+- OCR fallback via Tesseract for scanned/low-text PDFs
+- Skill extraction via multi-variant matching dictionary
+- Semantic vector embedding with MiniLM
+
+2.3 Ranking + Shortlisting
+- Match score combines:
+  - semantic similarity
+  - weighted skill overlap
+- Interest score from deterministic profile signals
+- Combined score from weighted match + interest
+- Shortlist policy:
+  - threshold gate (`SHORTLIST_MIN_SCORE`)
+  - cap (`SHORTLIST_LIMIT`)
+  - shortlist annotations in reasons
+
+2.4 Agent Execution Modes
+- Instant execution (`/rank-upload`)
+- Background jobs (`/create-job`)
+- Delayed jobs (`/schedule-job`)
+- On-demand agent run (`/agent-run`)
+- Recurring automation (`/agent-automation`)
+
+2.5 Optional LLM Recruiter Layer
+- Provider backends:
+  - Gemini API
+  - Ollama (local/offline)
+- Generated fields per candidate:
+  - interest_label
+  - interest_reason
+  - candidate_reply
+  - match_explanation
+- Optional bounded score influence:
+  - `LLM_SCORE_ADJUSTMENT_ENABLED`
+  - `LLM_SCORE_ADJUSTMENT_MAX`
+
+2.6 Notifications + Dashboard
+- Email shortlist delivery (SMTP)
+- Desktop notifications
+- Toast notifications
+- Dashboard job history and status
+- Live LLM runtime status
+
+
+=====================================================================
+3) MAJOR UPGRADE IN THIS DIFF
+=====================================================================
+This diff moves the system from "pipeline execution" to "agent behavior".
+
+3.1 Real Agent Decision Loop in process_job()
+Implemented explicit loop semantics:
+- observe: inventory + source readiness
+- think: quality analysis of ranked output
+- decide: finalize vs source expansion
+- act: switch connector source / notify / complete
+- evaluate: output quality + metrics + summary
+
+3.2 Source Expansion Logic
+- If shortlisted quality is insufficient on initial custom connector,
+  the agent can switch to the default auto source and re-evaluate.
+- Supports bounded iterations via `AGENT_MAX_SOURCE_ITERATIONS`.
+
+3.3 Decision Logging
+- Added structured `agent_decisions` per job with:
+  - stage
+  - observation
+  - decision
+  - action
+  - outcome
+  - metadata
+
+3.4 Job Metrics (Measurable Outcomes)
+- Added per-job metrics payload:
+  - runtime_seconds
+  - candidate_count
+  - shortlist_count
+  - avg_match_score
+  - avg_combined_score
+  - top_combined_score
+  - quality_label
+  - goal_met
+  - estimated_time_saved_minutes
+  - estimated_time_saved_percent
+  - estimated_cost_saved_usd
+  - throughput_gain_x
+
+3.5 System Impact Aggregation
+- Added `GET /agent/impact` endpoint.
+- Aggregates jobs into business-level outcomes:
+  - total candidates processed
+  - total shortlisted
+  - estimated total time saved
+  - estimated total cost saved
+  - throughput statistics
+  - agent autonomous actions count
+
+3.6 Timeline API
+- Added `GET /job/{job_id}/timeline` for reasoning + trace inspection.
+
+3.7 Frontend Enhancements
+- Added business impact cards:
+  - time saved
+  - cost saved
+  - throughput per hour
+  - avg match score
+- Added Agent Reasoning Timeline panel.
+- Timeline follows selected job and updates from live job history/polling.
+
+
+=====================================================================
+4) HACKATHON ALIGNMENT (CATALYST-STYLE)
+=====================================================================
+Requirement fit:
+- Build an agent: YES (decision loop + autonomous actions)
+- Working repo: YES
+- Production-minded architecture: YES (scheduler lock + persistence)
+- Measurable outcomes: YES (time/cost/throughput metrics)
+- Architectural decisions documented: YES (README updated)
+
+This is now positioned as:
+"Autonomous AI recruiter agent with deterministic trust layer and
+LLM reasoning augmentation."
+
+
+=====================================================================
+5) STRENGTHS
+=====================================================================
+5.1 Engineering
+- Modular backend with explicit domain boundaries
+- Durable state persistence in SQLite
+- Scheduler leader protection for multi-worker safety
+- Connector abstraction for extensible ingestion
+
+5.2 AI Product Behavior
+- Stable deterministic ranking core
+- Human-readable AI insight layer
+- Decision transparency via timeline
+- Operational outcomes visible in dashboard
+
+5.3 Operational Readiness
+- Health endpoint with scheduler + LLM status
+- Email and desktop notifications
+- Job traceability and replay visibility
+
+
+=====================================================================
+6) KNOWN LIMITATIONS / TRADE-OFFS
+=====================================================================
+1) SQLite scaling ceiling
+- Great for MVP/hackathon
+- Will need Postgres for high write concurrency
+
+2) In-process scheduler
+- Works well for single deployment unit
+- At scale, a dedicated worker/queue is cleaner
+
+3) Heuristic skill extraction
+- Deterministic and explainable
+- Could be expanded with richer ontology or parsing models
+
+4) Security hardening still optional
+- Public production use should add auth, rate limiting, and secrets rotation
+
+
+=====================================================================
+7) PROJECTED IMPACT IN REAL HIRING WORKFLOW
+=====================================================================
+Current value proposition:
+- Reduces recruiter screening time
+- Increases consistency of shortlisting decisions
+- Adds explainability for each candidate
+- Supports unattended scheduled runs
+- Enables proactive notification and follow-up
+
+Practical scenarios:
+- Daily morning auto-scan of incoming resumes
+- Per-role recurring ranking jobs
+- Team inbox updates with shortlist summaries
+- Dashboard review with reasoning timeline for auditability
+
+
+=====================================================================
+8) WHAT TO DEMO FOR MAXIMUM JUDGE IMPACT
+=====================================================================
+1) Create connector + run Auto Agent
+2) Show job transitions (scheduled -> running -> completed)
+3) Open timeline and narrate decision/action entries
+4) Show shortlist with AI insight text
+5) Show impact cards (time/cost/throughput)
+6) Show email notification delivery
+
+
+=====================================================================
+9) FINAL ASSESSMENT
+=====================================================================
+This project has moved from a ranking utility to an autonomous agent
+platform with measurable business outcomes and clear operational design.
+
+Current maturity:
+- Engineering maturity: high (MVP/prototype production capable)
+- Agent maturity: high for hackathon scope
+- Demo readiness: very high
+
+Submission positioning:
+"AI recruiter agent that can discover, evaluate, decide, act, and report
+measurable hiring outcomes."

@@ -1,0 +1,19 @@
+{
+  "liveServer.settings.ignoreFiles": [
+    "**/.git/**",
+    "**/.svn/**",
+    "**/.hg/**",
+    "**/CVS/**",
+    "**/.DS_Store/**",
+    "**/Thumbs.db/**",
+    "**/data/**",
+    "**/.scheduler.lock",
+    "**/temp_uploads/**",
+    "**/__pycache__/**"
+  ],
+  "files.watcherExclude": {
+    "**/data/**": true,
+    "**/temp_uploads/**": true,
+    "**/__pycache__/**": true
+  }
+}

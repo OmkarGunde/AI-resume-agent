@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+python-multipart
+numpy
+PyMuPDF
+torch
+transformers
+pytesseract
+Pillow
+APScheduler
+python-dotenv

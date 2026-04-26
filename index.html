@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Ranker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <nav class="navbar">
+        <h2>AI Ranker</h2>
+    </nav>
+
+    <div class="hero">
+        <h1>AI Resume Ranking System</h1>
+        <p>Upload resumes and match them intelligently with job descriptions</p>
+
+        <textarea id="jobDesc" placeholder="Enter job description..." aria-label="Job description"></textarea>
+
+        <div class="job-controls">
+            <input type="datetime-local" id="scheduleTime" aria-label="Schedule time">
+            <input type="email" id="notifyEmail" placeholder="Email shortlist to (optional)" aria-label="Notification email">
+            <input type="text" id="emailNote" placeholder="Optional email note" aria-label="Email note">
+            <input type="text" id="connectorId" placeholder="Storage connector id (optional)" aria-label="Storage connector id">
+            <input type="number" id="intervalMinutes" min="1" step="1" placeholder="Agent auto-run interval in minutes (optional)" aria-label="Agent interval in minutes">
+
+            <div class="mode-selector" aria-label="Ranking mode">
+                <label>
+                    <input type="radio" name="mode" value="instant" checked>
+                    Instant Rank
+                </label>
+
+                <label>
+                    <input type="radio" name="mode" value="async">
+                    Async Job
+                </label>
+
+                <label>
+                    <input type="radio" name="mode" value="schedule">
+                    Schedule Job
+                </label>
+
+                <label>
+                    <input type="radio" name="mode" value="agent">
+                    Auto Agent
+                </label>
+            </div>
+        </div>
+
+        <label class="upload-box" id="dropArea">
+            Drag and drop PDF resumes or click to upload
+            <input type="file" id="fileInput" multiple accept=".pdf">
+        </label>
+
+        <p id="fileCount" aria-live="polite"></p>
+        <div id="fileList"></div>
+
+        <button id="clearBtn" class="btn" type="button">Clear Files</button>
+
+        <button type="button" class="btn-main" id="rankBtn">
+            Run AI Ranking
+        </button>
+
+        <div class="notify-row">
+            <button id="notifyBtn" class="btn" type="button">Enable Notifications</button>
+            <span id="notifyState">Notifications are off</span>
+        </div>
+
+        <p id="loading" hidden>Processing...</p>
+        <p id="jobStatus" aria-live="polite"></p>
+        <p id="error" role="alert"></p>
+    </div>
+
+    <div class="dashboard-grid">
+        <section class="panel">
+            <h2>Recruiter Agent</h2>
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <span>Total Jobs</span>
+                    <strong id="totalJobs">0</strong>
+                </div>
+                <div class="stat-box">
+                    <span>Active Jobs</span>
+                    <strong id="activeJobs">0</strong>
+                </div>
+                <div class="stat-box">
+                    <span>Completed</span>
+                    <strong id="completedJobs">0</strong>
+                </div>
+                <div class="stat-box">
+                    <span>Shortlisted</span>
+                    <strong id="totalShortlisted">0</strong>
+                </div>
+            </div>
+            <p class="panel-note">
+                Auto Agent reads PDFs from <strong>auto_resumes</strong>. Manual modes use uploaded files.
+            </p>
+            <p class="panel-note">Auto resume inventory: <strong id="autoResumeCount">0</strong> PDF(s)</p>
+            <p class="panel-note">Automations: <strong id="automationCount">0</strong></p>
+            <p class="panel-note">LLM: <strong id="llmRuntime">OFF</strong> | Score Adjust: <strong id="llmScoreAdjust">OFF</strong></p>
+            <div class="stats-grid impact-grid">
+                <div class="stat-box">
+                    <span>Time Saved</span>
+                    <strong id="impactTimeSaved">0m</strong>
+                </div>
+                <div class="stat-box">
+                    <span>Cost Saved</span>
+                    <strong id="impactCostSaved">$0</strong>
+                </div>
+                <div class="stat-box">
+                    <span>Throughput</span>
+                    <strong id="impactThroughput">0x</strong>
+                </div>
+                <div class="stat-box">
+                    <span>Avg Match</span>
+                    <strong id="impactAvgMatch">0.0000</strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>Job History</h2>
+            <div id="jobHistory" class="job-history"></div>
+            <h3 class="subheading">Agent Reasoning Timeline</h3>
+            <p id="timelineJobLabel" class="panel-note">Select a job to inspect decision flow.</p>
+            <div id="decisionTimeline" class="decision-timeline"></div>
+        </section>
+    </div>
+
+    <div id="results" class="results"></div>
+
+</div>
+
+<div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
